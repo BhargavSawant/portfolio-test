@@ -23,15 +23,15 @@ export default function ExperienceSection() {
     <section
       id="experience"
       aria-labelledby="experience-heading"
-      className="scroll-mt-20 border-b border-[#A2A2A2]/25 py-20 sm:py-24"
+      className="scroll-mt-20 border-b border-[#A2A2A2]/25 bg-[#FFFFFF] py-20 sm:py-24"
     >
-      <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={STANDARD_VIEWPORT}
           transition={SMOOTH_REVEAL}
-          className="mb-12 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between"
+          className="mb-12 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between"
         >
           <div>
             <p className="font-mono text-xs font-medium uppercase tracking-widest text-[#5C7E8F]">
@@ -39,12 +39,12 @@ export default function ExperienceSection() {
             </p>
             <h2
               id="experience-heading"
-              className="mt-2 text-2xl font-semibold tracking-tight text-[#11181C] sm:text-3xl"
+              className="mt-2 text-3xl font-semibold tracking-tight text-[#11181C] sm:text-4xl"
             >
               Engineering Experience
             </h2>
           </div>
-          <p className="max-w-md text-sm text-[#6E7B82]">
+          <p className="max-w-md text-sm leading-relaxed text-[#6E7B82]">
             Production frontend interfaces paired with authenticated APIs, indexed persistence, and low-latency ML services.
           </p>
         </motion.div>
@@ -81,11 +81,11 @@ export default function ExperienceSection() {
                   <span className="h-1.5 w-1.5 rounded-full bg-[#5C7E8F]" />
                 </span>
 
-                <div className="rounded-2xl border border-[#A2A2A2]/30 bg-[#D4DDE2]/20 p-6 backdrop-blur-md transition-colors hover:border-[#5C7E8F]/60 sm:p-7">
+                <div className="rounded-2xl border border-[#A2A2A2]/30 bg-[#D4DDE2]/20 p-6 backdrop-blur-md transition-colors hover:border-[#5C7E8F]/60 sm:p-8">
                   <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
                     <div>
                       <div className="flex flex-wrap items-center gap-2">
-                        <h3 className="text-lg font-semibold text-[#11181C]">
+                        <h3 className="text-lg font-semibold text-[#11181C] sm:text-xl">
                           {item.role}
                         </h3>
                         {item.isPlaceholder && (
@@ -99,7 +99,7 @@ export default function ExperienceSection() {
                       </p>
                     </div>
 
-                    <span className="inline-flex w-fit items-center rounded-md border border-[#A2A2A2]/30 bg-white/80 px-2.5 py-1 font-mono text-xs text-[#4A5A63]">
+                    <span className="inline-flex w-fit items-center rounded-md border border-[#A2A2A2]/30 bg-white/85 px-3 py-1 font-mono text-xs text-[#4A5A63]">
                       {item.period}
                     </span>
                   </div>

@@ -9,7 +9,7 @@ import StackSection from "@/components/StackSection";
 
 export default function HomePage() {
   return (
-    <div className="relative flex min-h-screen flex-col bg-[#FFFFFF]">
+    <div className="relative flex min-h-screen flex-col overflow-x-clip bg-[#FFFFFF]">
       <ScrollProgressRail />
       <Navbar />
       <main id="main-content" className="flex-1">

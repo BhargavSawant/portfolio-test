@@ -11,6 +11,8 @@ import {
 } from "react";
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import { Check } from "lucide-react";
+import IntroCurtain from "@/components/IntroCurtain";
+import { TourProvider } from "@/components/TourContext";
 import { SNAPPY_SPRING } from "@/lib/motion";
 
 interface EmailCopyContextValue {
@@ -91,31 +93,38 @@ export default function MotionProvider({ children }: { children: ReactNode }) {
   return (
     <MotionConfig reducedMotion="user">
       <EmailCopyContext.Provider value={{ copied, copyEmail }}>
-        {children}
+        <TourProvider>
+          <IntroCurtain />
+          {children}
 
-        <div
-          className="pointer-events-none fixed bottom-6 right-6 z-50"
-          aria-live="polite"
-          role="status"
-        >
-          <AnimatePresence>
-            {toastOpen && (
-              <motion.div
-                key="email-copied-toast"
-                initial={{ opacity: 0, y: 16, scale: 0.94 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: 12, scale: 0.96 }}
-                transition={SNAPPY_SPRING}
-                className="pointer-events-auto flex items-center gap-2.5 rounded-full border border-[#5C7E8F]/35 bg-white/90 px-4 py-2.5 text-xs font-medium text-[#11181C] shadow-sm backdrop-blur-md"
-              >
-                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#5C7E8F] text-white">
-                  <Check className="h-3 w-3" strokeWidth={2.5} aria-hidden="true" />
-                </span>
-                <span className="font-mono tracking-tight">Email copied</span>
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </div>
+          <div
+            className="pointer-events-none fixed bottom-6 right-6 z-50"
+            aria-live="polite"
+            role="status"
+          >
+            <AnimatePresence>
+              {toastOpen && (
+                <motion.div
+                  key="email-copied-toast"
+                  initial={{ opacity: 0, y: 16, scale: 0.94 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: 12, scale: 0.96 }}
+                  transition={SNAPPY_SPRING}
+                  className="pointer-events-auto flex items-center gap-2.5 rounded-full border border-[#5C7E8F]/35 bg-white/95 px-4 py-2.5 text-xs font-medium text-[#11181C] shadow-sm backdrop-blur-md"
+                >
+                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#5C7E8F] text-white">
+                    <Check
+                      className="h-3 w-3"
+                      strokeWidth={2.5}
+                      aria-hidden="true"
+                    />
+                  </span>
+                  <span className="font-mono tracking-tight">Email copied</span>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+        </TourProvider>
       </EmailCopyContext.Provider>
     </MotionConfig>
   );

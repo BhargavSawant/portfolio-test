@@ -21,9 +21,11 @@ function formatNumber(
 export default function AnimatedMetric({
   metric,
   highlight = false,
+  tone = "light",
 }: {
   metric: MetricItem;
   highlight?: boolean;
+  tone?: "light" | "dark";
 }) {
   const ref = useRef<HTMLSpanElement>(null);
   const isInView = useInView(ref, { once: true, amount: 0.2 });
@@ -59,19 +61,29 @@ export default function AnimatedMetric({
 
   const isPlaceholder = !metric.numeric && metric.display.startsWith("[");
 
+  const badgeTone =
+    tone === "dark"
+      ? isPlaceholder
+        ? "border-dashed border-[#D4DDE2]/25 bg-white/[0.04] text-[#D4DDE2]/65"
+        : highlight
+          ? "border-[#5C7E8F]/60 bg-[#5C7E8F]/25 font-medium text-white"
+          : "border-[#D4DDE2]/20 bg-white/[0.07] font-medium text-[#D4DDE2]"
+      : isPlaceholder
+        ? "border-dashed border-[#A2A2A2]/50 bg-[#F7F9FA] text-[#6E7B82]"
+        : highlight
+          ? "border-[#5C7E8F]/35 bg-[#D4DDE2]/35 font-medium text-[#11181C]"
+          : "border-[#A2A2A2]/30 bg-[#F7F9FA] font-medium text-[#11181C]";
+
   return (
     <span
       ref={ref}
       aria-label={metric.display}
-      className={`inline-flex items-center rounded-md border px-2.5 py-1 font-mono text-xs tracking-tight tabular-nums ${
-        isPlaceholder
-          ? "border-dashed border-[#A2A2A2]/50 bg-[#F7F9FA] text-[#6E7B82]"
-          : highlight
-            ? "border-[#5C7E8F]/35 bg-[#D4DDE2]/35 font-medium text-[#11181C]"
-            : "border-[#A2A2A2]/30 bg-[#F7F9FA] font-medium text-[#11181C]"
-      }`}
+      className={`inline-flex items-center rounded-md border px-2.5 py-1 font-mono text-xs tracking-tight tabular-nums ${badgeTone}`}
     >
-      <span className="mr-1.5 h-1.5 w-1.5 rounded-full bg-[#5C7E8F]" aria-hidden="true" />
+      <span
+        className="mr-1.5 h-1.5 w-1.5 rounded-full bg-[#5C7E8F]"
+        aria-hidden="true"
+      />
       <span>{displayText}</span>
     </span>
   );

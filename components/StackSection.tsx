@@ -1,6 +1,7 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { Cpu, Database, Layers } from "lucide-react";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
 import { SMOOTH_REVEAL, SNAPPY_SPRING, STANDARD_VIEWPORT } from "@/lib/motion";
@@ -8,19 +9,27 @@ import { SMOOTH_REVEAL, SNAPPY_SPRING, STANDARD_VIEWPORT } from "@/lib/motion";
 const LAYER_ICONS = [Layers, Database, Cpu] as const;
 
 export default function StackSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end start"],
+  });
+  const hubRotate = useTransform(scrollYProgress, [0, 1], [0, 90]);
+
   return (
     <section
+      ref={sectionRef}
       id="stack"
       aria-labelledby="stack-heading"
-      className="scroll-mt-20 border-b border-[#A2A2A2]/25 py-20 sm:py-24"
+      className="scroll-mt-20 border-b border-[#A2A2A2]/25 bg-[#FFFFFF] py-20 sm:py-24"
     >
-      <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={STANDARD_VIEWPORT}
           transition={SMOOTH_REVEAL}
-          className="mb-12 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between"
+          className="mb-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between"
         >
           <div>
             <p className="font-mono text-xs font-medium uppercase tracking-widest text-[#5C7E8F]">
@@ -28,15 +37,90 @@ export default function StackSection() {
             </p>
             <h2
               id="stack-heading"
-              className="mt-2 text-2xl font-semibold tracking-tight text-[#11181C] sm:text-3xl"
+              className="mt-2 text-3xl font-semibold tracking-tight text-[#11181C] sm:text-4xl"
             >
               System Stack by Layer
             </h2>
           </div>
-          <p className="max-w-md text-sm text-[#6E7B82]">
+          <p className="max-w-md text-sm leading-relaxed text-[#6E7B82]">
             Core technologies grouped from user-facing interfaces down to APIs, storage engines, and ML models.
           </p>
         </motion.div>
+
+        {/* Connected Architecture Hub Schematic (desktop md+) */}
+        <div className="hidden md:block">
+          <div className="flex flex-col items-center">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.92 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={STANDARD_VIEWPORT}
+              transition={SMOOTH_REVEAL}
+              className="inline-flex items-center gap-3 rounded-full border border-[#A2A2A2]/35 bg-[#D4DDE2]/25 px-4 py-2 backdrop-blur-md"
+            >
+              <motion.svg
+                style={{ rotate: hubRotate }}
+                viewBox="0 0 28 28"
+                fill="none"
+                className="h-6 w-6 text-[#5C7E8F]"
+                aria-hidden="true"
+              >
+                <rect
+                  x="4"
+                  y="4"
+                  width="20"
+                  height="20"
+                  rx="5"
+                  stroke="currentColor"
+                  strokeWidth="1.75"
+                />
+                <circle cx="14" cy="14" r="3.5" fill="#11181C" />
+              </motion.svg>
+              <span className="font-mono text-xs font-semibold tracking-wider text-[#11181C]">
+                FULL-STACK RUNTIME // WEB → API → ML
+              </span>
+            </motion.div>
+
+            {/* Animated 3-way SVG branching connectors */}
+            <svg
+              viewBox="0 0 900 56"
+              fill="none"
+              preserveAspectRatio="none"
+              className="h-14 w-full max-w-4xl"
+              aria-hidden="true"
+            >
+              <motion.path
+                d="M450 0 V24 H150 V56"
+                stroke="#5C7E8F"
+                strokeOpacity="0.45"
+                strokeWidth="1.25"
+                initial={{ pathLength: 0 }}
+                whileInView={{ pathLength: 1 }}
+                viewport={STANDARD_VIEWPORT}
+                transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+              />
+              <motion.path
+                d="M450 0 V56"
+                stroke="#5C7E8F"
+                strokeOpacity="0.65"
+                strokeWidth="1.25"
+                initial={{ pathLength: 0 }}
+                whileInView={{ pathLength: 1 }}
+                viewport={STANDARD_VIEWPORT}
+                transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+              />
+              <motion.path
+                d="M450 0 V24 H750 V56"
+                stroke="#5C7E8F"
+                strokeOpacity="0.45"
+                strokeWidth="1.25"
+                initial={{ pathLength: 0 }}
+                whileInView={{ pathLength: 1 }}
+                viewport={STANDARD_VIEWPORT}
+                transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+              />
+            </svg>
+          </div>
+        </div>
 
         <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
           {PORTFOLIO_DATA.stackLayers.map((layer, colIdx) => {
@@ -50,7 +134,7 @@ export default function StackSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={STANDARD_VIEWPORT}
                 transition={{ ...SMOOTH_REVEAL, delay: colDelay }}
-                className="flex flex-col rounded-2xl border border-[#A2A2A2]/30 bg-white p-6 transition-colors hover:border-[#5C7E8F]/60"
+                className="flex flex-col rounded-2xl border border-[#A2A2A2]/30 bg-[#FFFFFF] p-6 transition-colors hover:border-[#5C7E8F]/60 sm:p-7"
               >
                 <div className="flex items-center justify-between border-b border-[#A2A2A2]/25 pb-4">
                   <span className="font-mono text-xs font-semibold tracking-wider text-[#5C7E8F]">
