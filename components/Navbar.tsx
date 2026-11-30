@@ -9,6 +9,7 @@ import {
 } from "framer-motion";
 import { ArrowUpRight, Menu, Play, X } from "lucide-react";
 import SocialIcon from "@/components/SocialIcon";
+import ThemeToggle from "@/components/ThemeToggle";
 import { useGuidedTour } from "@/components/TourContext";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
 import { KINETIC_REVEAL, SNAPPY_SPRING } from "@/lib/motion";
@@ -164,11 +165,11 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-[#A2A2A2]/25 bg-white/80 backdrop-blur-md">
+      <header className="sticky top-0 z-40 border-b border-[#A2A2A2]/25 bg-white/80 backdrop-blur-md dark:border-white/10 dark:bg-[#0d1317]/85">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
           <a
             href="#top"
-            className="group inline-flex items-center gap-2.5 rounded-md font-mono text-sm font-semibold tracking-tight text-[#11181C] transition-colors hover:text-[#5C7E8F]"
+            className="group inline-flex items-center gap-2.5 rounded-md font-mono text-sm font-semibold tracking-tight text-[#11181C] transition-colors hover:text-[#5C7E8F] dark:text-[#e8eef1] dark:hover:text-[#7AABBC]"
           >
             <motion.svg
               style={{ rotate: emblemRotation }}
@@ -234,6 +235,7 @@ export default function Navbar() {
           </nav>
 
           <div className="flex items-center gap-2">
+            <ThemeToggle className="hidden md:inline-flex" />
             <a
               href={PORTFOLIO_DATA.resumeUrl}
               target="_blank"

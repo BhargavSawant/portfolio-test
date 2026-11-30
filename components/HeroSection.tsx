@@ -5,6 +5,7 @@ import { ArrowDownRight, ArrowUpRight, Play } from "lucide-react";
 import CopyEmailButton from "@/components/CopyEmailButton";
 import HeroShowcaseFrame from "@/components/HeroShowcaseFrame";
 import MagneticButton from "@/components/MagneticButton";
+import ProfileAvatar from "@/components/ProfileAvatar";
 import SocialIcon from "@/components/SocialIcon";
 import { useGuidedTour } from "@/components/TourContext";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
@@ -22,7 +23,7 @@ export default function HeroSection() {
     <section
       id="top"
       aria-labelledby="hero-heading"
-      className="relative overflow-hidden border-b border-[#A2A2A2]/25 bg-[#FFFFFF]"
+      className="relative overflow-hidden border-b border-[#A2A2A2]/25 bg-[var(--bg-primary,#FFFFFF)]"
     >
       {/* Subtle architectural line & dot grid + soft steel-blue corner aura */}
       <motion.div
@@ -61,15 +62,18 @@ export default function HeroSection() {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ ...KINETIC_REVEAL, delay: 0.28 }}
-              className="mb-7 inline-flex items-center gap-2.5 rounded-full border border-[#A2A2A2]/35 bg-[#D4DDE2]/35 px-3.5 py-1.5 backdrop-blur-md"
+              className="mb-7 flex items-center gap-4"
             >
-              <span
-                className="h-2 w-2 rounded-full bg-[#5C7E8F]"
-                aria-hidden="true"
-              />
-              <span className="font-mono text-xs font-medium tracking-tight text-[#4A5A63]">
-                {hero.statusPill}
-              </span>
+              <ProfileAvatar size={56} />
+              <div className="inline-flex items-center gap-2.5 rounded-full border border-[#A2A2A2]/35 bg-[#D4DDE2]/35 px-3.5 py-1.5 backdrop-blur-md">
+                <span
+                  className="h-2 w-2 rounded-full bg-[#5C7E8F]"
+                  aria-hidden="true"
+                />
+                <span className="font-mono text-xs font-medium tracking-tight text-[#4A5A63]">
+                  {hero.statusPill}
+                </span>
+              </div>
             </motion.div>
 
             {/* Masked Kinetic Line Reveal */}
@@ -81,7 +85,7 @@ export default function HeroSection() {
                   initial="hidden"
                   animate="visible"
                   custom={0.34}
-                  className="origin-left text-4xl font-semibold tracking-[-0.03em] text-[#11181C] sm:text-5xl lg:text-[4rem] lg:leading-[1.04]"
+                  className="origin-left text-4xl font-semibold tracking-[-0.03em] text-white sm:text-5xl lg:text-[4rem] lg:leading-[1.04]"
                 >
                   {hero.name}
                 </motion.h1>

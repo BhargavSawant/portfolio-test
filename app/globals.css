@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Enable .dark class-based dark mode in Tailwind v4 */
+@custom-variant dark (&:is(.dark *));
+
 :root {
   /* Core Palette (Frosted Aura + Charcoal Contrast) */
   --bg-primary: #ffffff;
@@ -37,6 +40,23 @@ html {
   color-scheme: light;
 }
 
+/* ============================================================
+   Dark mode overrides — activated by .dark on <html>
+   ============================================================ */
+html.dark {
+  color-scheme: dark;
+  --bg-primary: #0d1317;
+  --bg-surface: #1a2328;
+  --bg-charcoal: #0d1317;
+  --accent-primary: #7AABBC;
+  --border-subtle: #3a4a52;
+  --text-primary: #e8eef1;
+  --text-secondary: #9fb5bf;
+  --text-muted: #6e8a96;
+  --accent-hover: #8bbfcc;
+  --surface-elevated: #1e2d35;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -50,6 +70,7 @@ body {
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 ::selection {
