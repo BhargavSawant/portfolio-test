@@ -1,4 +1,4 @@
-# Bhargav Sawant B — Portfolio
+# Bhargav Sawant B
 
 Personal portfolio website built for **Bhargav Sawant B**, a Full-Stack Software Engineer working across production web interfaces (React, Next.js, TypeScript) and applied AI/ML systems (Python, FastAPI, PyTorch, Transformers).
 
